@@ -1,0 +1,87 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil - Paris Sportifs{% endblock %}
+{% block page_title %}Accueil{% endblock %}
+
+{% block body %}
+<div class="ps-hero">
+    <div class="ps-hero__content">
+        {% include 'components/brand_logo.html.twig' with {size: 'lg'} %}
+        <p class="ps-hero__tagline">
+            Votre plateforme de paris sportifs fictive. Pariez sur vos événements préférés,
+            gérez votre portefeuille virtuel et jouez de manière responsable.
+        </p>
+
+        <div class="d-flex gap-2 flex-wrap">
+            <a href="{{ path('app_event_index') }}" class="btn btn-primary btn-lg">
+                <i class="fas fa-futbol me-2"></i>Voir les événements
+            </a>
+            {% if app.user %}
+                <a href="{{ path('app_bet_index') }}" class="btn btn-outline-primary btn-lg">Mes paris</a>
+                <a href="{{ path('app_wallet_index') }}" class="btn btn-gold btn-lg">
+                    <i class="fas fa-wallet me-2"></i>Mon portefeuille
+                </a>
+            {% else %}
+                <a href="{{ path('app_register') }}" class="btn btn-gold btn-lg">
+                    <i class="fas fa-user-plus me-2"></i>Créer un compte
+                </a>
+                <a href="{{ path('app_login') }}" class="btn btn-outline-primary btn-lg">Connexion</a>
+            {% endif %}
+        </div>
+
+        <div class="ps-hero__stats">
+            <div>
+                <div class="ps-hero__stat-value">100%</div>
+                <div class="ps-hero__stat-label">Fictif</div>
+            </div>
+            <div>
+                <div class="ps-hero__stat-value">18+</div>
+                <div class="ps-hero__stat-label">Réservé aux majeurs</div>
+            </div>
+            <div>
+                <div class="ps-hero__stat-value">24/7</div>
+                <div class="ps-hero__stat-label">Événements disponibles</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% include 'components/responsible_gaming_banner.html.twig' %}
+
+<div class="ps-features">
+    <div class="ps-feature">
+        <i class="fas fa-futbol"></i>
+        <h3>Paris sportifs</h3>
+        <p>Pariez sur des événements avec des cotes dynamiques en temps réel.</p>
+    </div>
+    <div class="ps-feature">
+        <i class="fas fa-wallet"></i>
+        <h3>Portefeuille virtuel</h3>
+        <p>Gérez vos dépôts fictifs et suivez l'historique de vos transactions.</p>
+    </div>
+    <div class="ps-feature">
+        <i class="fas fa-shield-halved"></i>
+        <h3>Jeu responsable</h3>
+        <p>Plafonds personnalisables et auto-exclusion intégrés.</p>
+    </div>
+    <div class="ps-feature">
+        <i class="fas fa-chart-line"></i>
+        <h3>Cotes dynamiques</h3>
+        <p>Les cotes évoluent selon le volume des paris sur chaque issue.</p>
+    </div>
+</div>
+
+{% if app.user %}
+<div class="content-card">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div>
+            <span class="text-muted">Connecté en tant que</span>
+            <strong>{{ app.user.email }}</strong>
+        </div>
+        <a href="{{ path('app_responsible_gaming_limits') }}" class="btn btn-outline-secondary btn-sm">
+            <i class="fas fa-sliders me-1"></i>Mes limites
+        </a>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

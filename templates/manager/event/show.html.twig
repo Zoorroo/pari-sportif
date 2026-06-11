@@ -1,0 +1,85 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ event.name }} - Paris Sportifs{% endblock %}
+
+{% block body %}
+<div class="container py-4">
+    {% if event.imagePath %}
+        <div class="mb-4">
+            <img src="{{ asset('uploads/events/' ~ event.imagePath) }}" alt="{{ event.name }}" class="img-fluid rounded" style="max-height: 280px; object-fit: cover;">
+        </div>
+    {% endif %}
+
+    <div class="d-flex justify-content-between align-items-start mb-4">
+        <div>
+            <h1>{{ event.name }}</h1>
+            <p class="text-muted mb-1">{{ event.sport }} — {{ event.participants }}</p>
+            <p class="mb-0"><i class="fas fa-calendar"></i> {{ event.startDate|date('d/m/Y à H:i') }}</p>
+        </div>
+        <span class="badge bg-primary fs-6">{{ event.status.label }}</span>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header">Issues et cotes actuelles</div>
+        <div class="table-responsive">
+            <table class="table mb-0">
+                <thead>
+                    <tr><th>Issue</th><th class="text-end">Cote</th></tr>
+                </thead>
+                <tbody>
+                    {% for outcome in event.outcomes %}
+                        <tr>
+                            <td>{{ outcome.label }}</td>
+                            <td class="text-end fw-bold">{{ outcome.currentOdds }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2">
+        {% if is_granted('SPORT_EVENT_EDIT', event) %}
+            <a href="{{ path('app_manager_event_edit', {id: event.id}) }}" class="btn btn-outline-primary">Modifier</a>
+        {% endif %}
+
+        {% if is_granted('SPORT_EVENT_PUBLISH', event) %}
+            <form method="post" action="{{ path('app_manager_event_publish', {id: event.id}) }}" class="d-inline">
+                <input type="hidden" name="_token" value="{{ csrf_token('publish' ~ event.id) }}">
+                <button type="submit" class="btn btn-success" onclick="return confirm('Publier cet événement et ouvrir les paris ?')">Publier</button>
+            </form>
+        {% endif %}
+
+        {% if is_granted('SPORT_EVENT_CLOSE', event) %}
+            <form method="post" action="{{ path('app_manager_event_close', {id: event.id}) }}" class="d-inline">
+                <input type="hidden" name="_token" value="{{ csrf_token('close' ~ event.id) }}">
+                <button type="submit" class="btn btn-warning" onclick="return confirm('Fermer les paris sur cet événement ?')">Fermer les paris</button>
+            </form>
+        {% endif %}
+
+        {% if is_granted('SPORT_EVENT_SETTLE', event) %}
+            <a href="{{ path('app_manager_event_settle', {id: event.id}) }}" class="btn btn-success">Clôturer et régler les paris</a>
+        {% endif %}
+
+        {% if is_granted('SPORT_EVENT_CANCEL', event) %}
+            <form method="post" action="{{ path('app_manager_event_cancel', {id: event.id}) }}" class="d-inline">
+                <input type="hidden" name="_token" value="{{ csrf_token('cancel' ~ event.id) }}">
+                <button type="submit" class="btn btn-danger" onclick="return confirm('Annuler cet événement et rembourser tous les paris en attente ?')">Annuler l'événement</button>
+            </form>
+        {% endif %}
+
+        {% if is_granted('SPORT_EVENT_DELETE', event) %}
+            <form method="post" action="{{ path('app_manager_event_delete', {id: event.id}) }}" class="d-inline">
+                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ event.id) }}">
+                <button type="submit" class="btn btn-outline-danger" onclick="return confirm('Supprimer définitivement cet événement ?')">Supprimer</button>
+            </form>
+        {% endif %}
+
+        <a href="{{ path('app_manager_event_index') }}" class="btn btn-link">Retour à la liste</a>
+    </div>
+
+    {% if event.status.isReadOnly %}
+        <p class="text-muted mt-3 mb-0"><i class="fas fa-lock"></i> Événement en lecture seule.</p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Clôturer {{ event.name }} - Paris Sportifs{% endblock %}
+
+{% block body %}
+<div class="container py-4">
+    <h1>Clôturer l'événement</h1>
+    <p class="text-muted">{{ event.name }} — {{ event.sport }}</p>
+
+    <div class="alert alert-info">
+        Sélectionnez l'issue gagnante. Les paris en attente seront réglés : gains crédités pour les gagnants, mises perdues pour les autres.
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header">Issues</div>
+        <div class="table-responsive">
+            <table class="table mb-0">
+                <thead>
+                    <tr><th>Issue</th><th class="text-end">Cote actuelle</th></tr>
+                </thead>
+                <tbody>
+                    {% for outcome in event.outcomes %}
+                        <tr>
+                            <td>{{ outcome.label }}</td>
+                            <td class="text-end">{{ outcome.currentOdds }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            {{ form_start(form) }}
+                {{ form_row(form.winningOutcome) }}
+                <div class="d-flex gap-2 mt-3">
+                    {{ form_row(form.submit) }}
+                    <a href="{{ path('app_manager_event_show', {id: event.id}) }}" class="btn btn-link">Annuler</a>
+                </div>
+            {{ form_end(form) }}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ event.name }} - Paris Sportifs{% endblock %}
+{% block page_title %}{{ event.name }}{% endblock %}
+
+{% block body %}
+{% if event.imagePath %}
+    <div class="mb-3">
+        <img src="{{ asset('uploads/events/' ~ event.imagePath) }}" alt="{{ event.name }}" class="img-fluid rounded" style="max-height: 220px; object-fit: cover;">
+    </div>
+{% endif %}
+
+<p class="text-muted mb-1">{{ event.sport }} — {{ event.participants }}</p>
+<p class="text-muted mb-3"><i class="fas fa-calendar me-1"></i> {{ event.startDate|date('d/m/Y à H:i') }}</p>
+
+{% include 'components/responsible_gaming_banner.html.twig' %}
+
+<div class="card mb-4">
+    <div class="card-header"><i class="fas fa-chart-line me-2"></i>Issues et cotes actuelles</div>
+    <div class="table-responsive">
+        <table class="table mb-0">
+            <thead><tr><th>Issue</th><th class="text-end">Cote</th></tr></thead>
+            <tbody>
+                {% for outcome in event.outcomes %}
+                    <tr>
+                        <td>{{ outcome.label }}</td>
+                        <td class="text-end"><span class="ps-odds">{{ outcome.currentOdds }}</span></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% if not app.user %}
+    <div class="alert alert-info">
+        <a href="{{ path('app_login') }}" class="text-primary">Connectez-vous</a> pour placer un pari.
+    </div>
+{% elseif not canBet %}
+    <div class="alert alert-warning">Les paris ne sont plus acceptés sur cet événement.</div>
+{% else %}
+    <div class="card">
+        <div class="card-header"><i class="fas fa-ticket me-2"></i>Placer un pari</div>
+        <div class="card-body">
+            <p class="mb-3">Solde disponible : <strong class="text-primary">{{ balance|number_format(2, ',', ' ') }} €</strong></p>
+            {{ form_start(betForm) }}
+                {{ form_row(betForm.outcome) }}
+                {{ form_row(betForm.amount) }}
+                {{ form_row(betForm.submit) }}
+            {{ form_end(betForm) }}
+        </div>
+    </div>
+{% endif %}
+
+<a href="{{ path('app_event_index') }}" class="btn btn-link mt-3">
+    <i class="fas fa-arrow-left me-1"></i> Retour aux événements
+</a>
+{% endblock %}

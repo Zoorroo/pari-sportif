@@ -1,0 +1,87 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon portefeuille - Paris Sportifs{% endblock %}
+{% block page_title %}Portefeuille{% endblock %}
+
+{% block body %}
+{% include 'components/responsible_gaming_banner.html.twig' %}
+
+<div class="ps-balance-card">
+    <div class="ps-balance-card__label">Solde actuel</div>
+    <div class="ps-balance-card__amount">{{ balance|number_format(2, ',', ' ') }} €</div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header"><i class="fas fa-plus-circle me-2"></i>Effectuer un dépôt fictif</div>
+            <div class="card-body">
+                {{ form_start(depositForm) }}
+                    {{ form_row(depositForm.amount) }}
+                    {{ form_row(depositForm.submit) }}
+                {{ form_end(depositForm) }}
+                <p class="small text-muted mt-2 mb-0">
+                    <a href="{{ path('app_responsible_gaming_limits') }}" class="text-primary">Configurer mes plafonds de dépôt</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header"><i class="fas fa-history me-2"></i>Historique des transactions</div>
+            <div class="card-body p-0">
+                {% if history.items is empty %}
+                    <p class="p-3 text-muted mb-0">Aucune transaction pour le moment.</p>
+                {% else %}
+                    <div class="table-responsive">
+                        <table class="table table-striped mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Type</th>
+                                    <th class="text-end">Montant</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for transaction in history.items %}
+                                    <tr>
+                                        <td>{{ transaction.createdAt|date('d/m/Y H:i') }}</td>
+                                        <td>{{ transaction.type.label }}</td>
+                                        <td class="text-end fw-semibold">
+                                            {% if transaction.type.value in ['DEPOT', 'GAIN', 'REMBOURSEMENT'] %}
+                                                <span class="text-success">+{{ transaction.amount|number_format(2, ',', ' ') }} €</span>
+                                            {% else %}
+                                                <span class="text-danger">-{{ transaction.amount|number_format(2, ',', ' ') }} €</span>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% endif %}
+            </div>
+            {% if history.pages > 1 %}
+                <div class="card-footer d-flex justify-content-between align-items-center">
+                    <span class="text-muted small">Page {{ history.page }} / {{ history.pages }}</span>
+                    <nav>
+                        <ul class="pagination pagination-sm mb-0">
+                            {% if history.page > 1 %}
+                                <li class="page-item">
+                                    <a class="page-link" href="{{ path('app_wallet_index', {page: history.page - 1}) }}">Précédent</a>
+                                </li>
+                            {% endif %}
+                            {% if history.page < history.pages %}
+                                <li class="page-item">
+                                    <a class="page-link" href="{{ path('app_wallet_index', {page: history.page + 1}) }}">Suivant</a>
+                                </li>
+                            {% endif %}
+                        </ul>
+                    </nav>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

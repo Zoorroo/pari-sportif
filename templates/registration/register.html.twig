@@ -1,0 +1,94 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Créer un compte - Paris Sportifs{% endblock %}
+
+{% block body %}
+<div class="ps-auth-wrapper">
+    <div class="ps-auth-panel ps-auth-panel--brand">
+        <div class="ps-auth-brand-content">
+            {% include 'components/brand_logo.html.twig' with {size: 'lg'} %}
+            <p>Rejoignez Paris Sportifs — plateforme fictive à vocation pédagogique. Réservée aux personnes majeures (18 ans et plus).</p>
+            <ul class="ps-auth-features">
+                <li><i class="fas fa-check-circle"></i> Inscription gratuite</li>
+                <li><i class="fas fa-check-circle"></i> Portefeuille virtuel offert</li>
+                <li><i class="fas fa-check-circle"></i> Plafonds de jeu par défaut</li>
+                <li><i class="fas fa-check-circle"></i> Protection des données</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="ps-auth-panel">
+        <div class="ps-auth-form-box">
+            <h1>Créer un compte</h1>
+            <p class="subtitle">Rejoignez la plateforme en quelques clics</p>
+
+            <div class="ps-auth-form-card">
+                {% for flash_error in app.flashes('verify_email_error') %}
+                    <div class="alert alert-danger mb-3">{{ flash_error }}</div>
+                {% endfor %}
+
+                {% include 'components/responsible_gaming_banner.html.twig' %}
+
+                {{ form_start(registrationForm) }}
+                    {{ form_errors(registrationForm) }}
+                    <div class="mb-3">
+                        {{ form_label(registrationForm.email) }}
+                        {{ form_widget(registrationForm.email, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_errors(registrationForm.email) }}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form_label(registrationForm.firstname) }}
+                        {{ form_widget(registrationForm.firstname, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_errors(registrationForm.firstname) }}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form_label(registrationForm.lastname) }}
+                        {{ form_widget(registrationForm.lastname, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_errors(registrationForm.lastname) }}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form_label(registrationForm.dateOfBirth) }}
+                        {{ form_widget(registrationForm.dateOfBirth, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_errors(registrationForm.dateOfBirth) }}
+                        <small class="text-muted">Vous devez avoir au moins 18 ans pour vous inscrire.</small>
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form_label(registrationForm.plainPassword.first) }}
+                        {{ form_widget(registrationForm.plainPassword.first, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_errors(registrationForm.plainPassword.first) }}
+                        <small class="text-muted">Au moins 8 caractères, lettres et chiffres recommandés.</small>
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form_label(registrationForm.plainPassword.second) }}
+                        {{ form_widget(registrationForm.plainPassword.second, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_errors(registrationForm.plainPassword.second) }}
+                    </div>
+
+                    <div class="form-check mb-2">
+                        {{ form_widget(registrationForm.agreeTerms) }}
+                        {{ form_label(registrationForm.agreeTerms) }}
+                        {{ form_errors(registrationForm.agreeTerms) }}
+                    </div>
+
+                    <div class="form-check mb-3">
+                        {{ form_widget(registrationForm.agreeResponsibleGaming) }}
+                        {{ form_label(registrationForm.agreeResponsibleGaming) }}
+                        {{ form_errors(registrationForm.agreeResponsibleGaming) }}
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 btn-lg">Créer mon compte</button>
+                {{ form_end(registrationForm) }}
+            </div>
+
+            <p class="text-center mt-4 text-muted" style="font-size: 0.9rem;">
+                <a href="{{ path('app_login') }}" class="text-primary">J'ai déjà un compte</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

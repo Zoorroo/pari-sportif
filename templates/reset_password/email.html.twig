@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Réinitialisation de votre mot de passe - Paris Sportifs</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            background: #0b1120;
+            color: #f1f5f9;
+            padding: 24px;
+            text-align: center;
+            border-radius: 8px 8px 0 0;
+            border-bottom: 3px solid #00e676;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            letter-spacing: 2px;
+        }
+        .header .tagline {
+            color: #00e676;
+            font-size: 12px;
+            letter-spacing: 3px;
+            margin-top: 4px;
+        }
+        .content {
+            background: #f9fafb;
+            padding: 30px;
+            border-radius: 0 0 8px 8px;
+        }
+        .button {
+            display: inline-block;
+            background: #00e676;
+            color: #060a12;
+            font-weight: 700;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+        .button:hover {
+            background: #00c853;
+        }
+        .footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            font-size: 12px;
+            color: #666;
+        }
+        .warning {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 20px 0;
+            color: #856404;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>PARIS</h1>
+        <div class="tagline">SPORTIFS</div>
+        <p style="margin-top:12px;font-size:14px;color:#94a3b8;">Réinitialisation de votre mot de passe</p>
+    </div>
+    
+    <div class="content">
+        <p>Bonjour {{ user.firstname }},</p>
+        
+        <p>Vous avez demandé la réinitialisation de votre mot de passe pour votre compte Paris Sportifs.</p>
+        
+        <p>Pour réinitialiser votre mot de passe, cliquez sur le bouton ci-dessous :</p>
+        
+        <div style="text-align: center; margin: 30px 0;">
+            <a href="{{ absolute_url(path('app_reset_password', {token: resetToken})) }}" 
+               style="display: inline-block; background: #c00000; color: white; padding: 15px 30px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 16px;">
+                Réinitialiser mon mot de passe
+            </a>
+        </div>
+        
+        <p>Si le bouton ne fonctionne pas, vous pouvez copier et coller ce lien dans votre navigateur :</p>
+        <div style="margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 6px; border-left: 4px solid #c00000;">
+            <p style="margin: 0; font-size: 12px; color: #666; word-break: break-all;">
+                <strong>Lien de réinitialisation :</strong><br>
+                {{ absolute_url(path('app_reset_password', {token: resetToken})) }}
+            </p>
+        </div>
+        
+        <div class="warning">
+            <strong>Important :</strong>
+            <ul>
+                <li>Ce lien expire dans 1 heure</li>
+                <li>Ne partagez pas ce lien avec d'autres personnes</li>
+                <li>Si vous n'avez pas demandé cette réinitialisation, ignorez cet email</li>
+            </ul>
+        </div>
+        
+        <p>Si vous avez des questions, n'hésitez pas à nous contacter.</p>
+        
+        <p>Cordialement,<br>
+        L'équipe Paris Sportifs</p>
+    </div>
+    
+    <div class="footer">
+        <p>Cet email a été envoyé automatiquement. Veuillez ne pas y répondre.</p>
+        <p>© {{ "now"|date("Y") }} Paris Sportifs. Tous droits réservés.</p>
+    </div>
+</body>
+</html>

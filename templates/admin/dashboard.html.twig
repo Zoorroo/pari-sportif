@@ -1,0 +1,74 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Administration - Paris Sportifs{% endblock %}
+{% block page_title %}Administration{% endblock %}
+
+{% block body %}
+<div class="container-fluid px-0">
+    <p class="text-muted mb-4">Bienvenue {{ app.user.firstname }} {{ app.user.lastname }}</p>
+    <div class="row g-3">
+        <div class="col-md-3">
+            <div class="card border-primary ps-kpi-card">
+                <div class="card-body">
+                    <h6 class="text-muted text-uppercase" style="font-size: 0.7rem; letter-spacing: 0.08em;">Utilisateurs inscrits</h6>
+                    <p class="display-6 mb-0">{{ kpis.userCount }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-success ps-kpi-card">
+                <div class="card-body">
+                    <h6 class="text-muted text-uppercase" style="font-size: 0.7rem; letter-spacing: 0.08em;">Argent dormant</h6>
+                    <p class="display-6 mb-0">{{ kpis.dormantBalance|number_format(2, ',', ' ') }} €</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-warning ps-kpi-card">
+                <div class="card-body">
+                    <h6 class="text-muted text-uppercase" style="font-size: 0.7rem; letter-spacing: 0.08em;">Volume misé</h6>
+                    <p class="display-6 mb-0">{{ kpis.betVolume|number_format(2, ',', ' ') }} €</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-danger ps-kpi-card">
+                <div class="card-body">
+                    <h6 class="text-muted text-uppercase" style="font-size: 0.7rem; letter-spacing: 0.08em;">GGR (revenu brut)</h6>
+                    <p class="display-6 mb-0">{{ kpis.ggr|number_format(2, ',', ' ') }} €</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mt-3">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Utilisateurs</h5>
+                    <p class="card-text">Gérer les comptes, rôles et suspensions.</p>
+                    <a href="{{ path('app_user_index') }}" class="btn btn-sm btn-primary">Accéder</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Événements sportifs</h5>
+                    <p class="card-text">Gérer les matchs et les cotes.</p>
+                    <a href="{{ path('app_manager_event_index') }}" class="btn btn-sm btn-primary">Accéder</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Audit des paris</h5>
+                    <p class="card-text">Liste globale paginée de tous les paris.</p>
+                    <a href="{{ path('app_admin_bet_index') }}" class="btn btn-sm btn-primary">Accéder</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

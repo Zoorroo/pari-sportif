@@ -1,0 +1,84 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion - Paris Sportifs{% endblock %}
+
+{% block body %}
+<div class="ps-auth-wrapper">
+    <div class="ps-auth-panel ps-auth-panel--brand">
+        <div class="ps-auth-brand-content">
+            {% include 'components/brand_logo.html.twig' with {size: 'lg'} %}
+            <p>La plateforme de paris sportifs fictive pour apprendre en toute sécurité.</p>
+            <ul class="ps-auth-features">
+                <li><i class="fas fa-check-circle"></i> Paris sportifs en simulation</li>
+                <li><i class="fas fa-check-circle"></i> Portefeuille virtuel</li>
+                <li><i class="fas fa-check-circle"></i> Jeu responsable intégré</li>
+                <li><i class="fas fa-check-circle"></i> Accès sécurisé par rôles</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="ps-auth-panel">
+        <div class="ps-auth-form-box">
+            {% include 'components/brand_logo.html.twig' with {size: 'inline'} %}
+
+            <h1>Connexion</h1>
+            <p class="subtitle">Accédez à votre espace personnel</p>
+
+            <div class="ps-auth-form-card">
+                {% if error %}
+                    <div class="alert alert-danger mb-3">
+                        {{ error.messageKey|trans(error.messageData, 'security') }}
+                    </div>
+                {% endif %}
+
+                <form action="{{ path('app_login') }}" method="post">
+                    <div class="mb-3">
+                        <label for="inputEmail" class="form-label">Adresse email</label>
+                        <input type="email" class="form-control" id="inputEmail" name="_username" value="{{ last_username }}" required autofocus>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="inputPassword" class="form-label">Mot de passe</label>
+                        <input type="password" class="form-control" id="inputPassword" name="_password" required>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" name="_remember_me" id="remember_me">
+                            <label class="form-check-label" for="remember_me">Se souvenir de moi</label>
+                        </div>
+                        <a href="{{ path('app_forgot_password_request') }}" class="text-primary" style="font-size: 0.85rem;">Mot de passe oublié ?</a>
+                    </div>
+
+                    <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+                    <button type="submit" class="btn btn-primary w-100 btn-lg">Se connecter</button>
+                </form>
+            </div>
+
+            <div class="ps-role-grid">
+                <div class="ps-role-card">
+                    <h4><i class="fas fa-crown"></i> Administrateur</h4>
+                    <p>Statistiques et gestion complète</p>
+                </div>
+                <div class="ps-role-card">
+                    <h4><i class="fas fa-futbol"></i> Gestionnaire</h4>
+                    <p>Création et clôture d'événements</p>
+                </div>
+                <div class="ps-role-card">
+                    <h4><i class="fas fa-ticket"></i> Joueur</h4>
+                    <p>Paris, portefeuille et limites</p>
+                </div>
+                <div class="ps-role-card">
+                    <h4><i class="fas fa-ban"></i> Suspendu</h4>
+                    <p>Compte bloqué (démo)</p>
+                </div>
+            </div>
+
+            <p class="text-center mt-4 text-muted" style="font-size: 0.9rem;">
+                Pas encore de compte ? <a href="{{ path('app_register') }}" class="text-primary">Créer un compte</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

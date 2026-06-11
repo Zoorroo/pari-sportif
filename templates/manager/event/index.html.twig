@@ -1,0 +1,88 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Événements sportifs - Paris Sportifs{% endblock %}
+
+{% block body %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="mb-0">Événements sportifs</h1>
+        <a href="{{ path('app_manager_event_new') }}" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Nouvel événement
+        </a>
+    </div>
+
+    <form method="get" class="row g-2 mb-4">
+        <div class="col-md-5">
+            <input type="text" name="search" value="{{ search }}" class="form-control" placeholder="Rechercher…">
+        </div>
+        <div class="col-md-4">
+            <select name="status" class="form-select">
+                <option value="">Tous les statuts</option>
+                {% for status in statuses %}
+                    <option value="{{ status.value }}" {% if statusFilter == status.value %}selected{% endif %}>
+                        {{ status.label }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-outline-secondary w-100">Filtrer</button>
+        </div>
+    </form>
+
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>Événement</th>
+                        <th>Sport</th>
+                        <th>Date</th>
+                        <th>Statut</th>
+                        <th>Issues</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for event in events %}
+                        <tr>
+                            <td>
+                                <strong>{{ event.name }}</strong><br>
+                                <small class="text-muted">{{ event.participants }}</small>
+                            </td>
+                            <td>{{ event.sport }}</td>
+                            <td>{{ event.startDate|date('d/m/Y H:i') }}</td>
+                            <td>
+                                <span class="badge bg-secondary">{{ event.status.label }}</span>
+                            </td>
+                            <td>{{ event.outcomes|length }}</td>
+                            <td class="text-end">
+                                <a href="{{ path('app_manager_event_show', {id: event.id}) }}" class="btn btn-sm btn-outline-primary">Voir</a>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="6" class="text-center text-muted py-4">Aucun événement trouvé.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% if totalPages > 1 %}
+            <div class="card-footer d-flex justify-content-between">
+                <span class="text-muted small">Page {{ currentPage }} / {{ totalPages }}</span>
+                <nav>
+                    <ul class="pagination pagination-sm mb-0">
+                        {% if currentPage > 1 %}
+                            <li class="page-item"><a class="page-link" href="{{ path('app_manager_event_index', {page: currentPage - 1, search: search, status: statusFilter}) }}">Préc.</a></li>
+                        {% endif %}
+                        {% if currentPage < totalPages %}
+                            <li class="page-item"><a class="page-link" href="{{ path('app_manager_event_index', {page: currentPage + 1, search: search, status: statusFilter}) }}">Suiv.</a></li>
+                        {% endif %}
+                    </ul>
+                </nav>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

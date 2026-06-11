@@ -1,0 +1,5 @@
+framework:
+    mailer:
+        dsn: 'smtp://8957d4002%40smtp-brevo.com:DKHYPB4IsyEwk9X1@smtp-relay.brevo.com:587?encryption=tls&auth_mode=login'
+        envelope:
+            sender: 'noreply@paribet.fr'

@@ -1,0 +1,51 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouveau mot de passe — Paris Sportifs{% endblock %}
+
+{% block body %}
+<div class="ps-auth-wrapper">
+    <div class="ps-auth-panel ps-auth-panel--brand">
+        <div class="ps-auth-brand-content">
+            {% include 'components/brand_logo.html.twig' with {size: 'lg'} %}
+            <p>Choisissez un nouveau mot de passe sécurisé pour votre compte.</p>
+        </div>
+    </div>
+
+    <div class="ps-auth-panel">
+        <div class="ps-auth-form-box">
+            <h1>Nouveau mot de passe</h1>
+            <p class="subtitle">Entrez votre nouveau mot de passe ci-dessous</p>
+
+            <div class="ps-auth-form-card">
+                {% for message in app.flashes('reset_password_error') %}
+                    <div class="alert alert-danger mb-3">{{ message }}</div>
+                {% endfor %}
+
+                <div class="alert alert-info mb-3" style="font-size: 0.9rem;">
+                    Au moins 6 caractères — les deux champs doivent être identiques.
+                </div>
+
+                {{ form_start(resetForm) }}
+                    <div class="mb-3">
+                        {{ form_label(resetForm.plainPassword.first) }}
+                        {{ form_widget(resetForm.plainPassword.first, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_errors(resetForm.plainPassword.first) }}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form_label(resetForm.plainPassword.second) }}
+                        {{ form_widget(resetForm.plainPassword.second, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_errors(resetForm.plainPassword.second) }}
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Réinitialiser le mot de passe</button>
+                {{ form_end(resetForm) }}
+            </div>
+
+            <p class="text-center mt-3 mb-0">
+                <a href="{{ path('app_login') }}" class="text-decoration-none" style="color: var(--ps-accent);">← Retour à la connexion</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

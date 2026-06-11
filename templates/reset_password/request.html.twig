@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Réinitialisation du mot de passe — Paris Sportifs{% endblock %}
+
+{% block body %}
+<div class="ps-auth-wrapper">
+    <div class="ps-auth-panel ps-auth-panel--brand">
+        <div class="ps-auth-brand-content">
+            {% include 'components/brand_logo.html.twig' with {size: 'lg'} %}
+            <p>Réinitialisez votre mot de passe en toute sécurité.</p>
+        </div>
+    </div>
+
+    <div class="ps-auth-panel">
+        <div class="ps-auth-form-box">
+            {% include 'components/brand_logo.html.twig' with {size: 'inline'} %}
+
+            <h1>Mot de passe oublié</h1>
+            <p class="subtitle">Entrez votre email pour recevoir un lien de réinitialisation</p>
+
+            <div class="ps-auth-form-card">
+                {% for message in app.flashes('reset_password_error') %}
+                    <div class="alert alert-danger mb-3">{{ message }}</div>
+                {% endfor %}
+
+                {{ form_start(requestForm) }}
+                    <div class="mb-3">
+                        {{ form_label(requestForm.email) }}
+                        {{ form_widget(requestForm.email, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_errors(requestForm.email) }}
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Envoyer le lien</button>
+                {{ form_end(requestForm) }}
+            </div>
+
+            <p class="text-center mt-3 mb-0">
+                <a href="{{ path('app_login') }}" class="text-decoration-none" style="color: var(--ps-accent);">← Retour à la connexion</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

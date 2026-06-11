@@ -1,0 +1,57 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Événements sportifs - Paris Sportifs{% endblock %}
+{% block page_title %}Événements{% endblock %}
+
+{% block body %}
+{% include 'components/responsible_gaming_banner.html.twig' %}
+
+<div class="row g-3">
+    {% for event in events %}
+        <div class="col-md-6 col-lg-4">
+            <div class="ps-event-card">
+                <div class="ps-event-card__header">
+                    <span class="ps-event-card__sport">
+                        <i class="fas fa-futbol"></i> {{ event.sport }}
+                    </span>
+                    <span class="ps-event-card__date">{{ event.startDate|date('d/m/Y H:i') }}</span>
+                </div>
+                <div class="ps-event-card__body">
+                    <h3 class="ps-event-card__title">{{ event.name }}</h3>
+                    <p class="ps-event-card__teams">{{ event.participants }}</p>
+                    <div class="ps-event-card__meta">
+                        <i class="fas fa-chart-bar"></i>
+                        {{ event.outcomes|length }} issue(s) disponible(s)
+                    </div>
+                </div>
+                <div class="ps-event-card__footer">
+                    <a href="{{ path('app_bet_place', {id: event.id}) }}" class="btn btn-primary w-100">
+                        <i class="fas fa-ticket me-1"></i> Voir les cotes et parier
+                    </a>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="col-12">
+            <div class="content-card text-center py-5">
+                <i class="fas fa-futbol fa-3x text-muted mb-3" style="color: var(--ps-text-dim) !important;"></i>
+                <p class="text-muted mb-0">Aucun événement ouvert aux paris pour le moment.</p>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+{% if totalPages > 1 %}
+    <nav class="mt-4">
+        <ul class="pagination justify-content-center">
+            {% if currentPage > 1 %}
+                <li class="page-item"><a class="page-link" href="{{ path('app_event_index', {page: currentPage - 1}) }}">Précédent</a></li>
+            {% endif %}
+            <li class="page-item disabled"><span class="page-link">{{ currentPage }} / {{ totalPages }}</span></li>
+            {% if currentPage < totalPages %}
+                <li class="page-item"><a class="page-link" href="{{ path('app_event_index', {page: currentPage + 1}) }}">Suivant</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Auto-exclusion - Paris Sportifs{% endblock %}
+
+{% block body %}
+<div class="container py-4">
+    <h1>Auto-exclusion</h1>
+
+    {% include 'components/responsible_gaming_banner.html.twig' %}
+
+    <div class="alert alert-danger">
+        <strong>Attention :</strong> pendant la période d'auto-exclusion, vous ne pourrez plus vous connecter ni placer de paris.
+        Cette action est irréversible avant la date de fin choisie.
+    </div>
+
+    <div class="card">
+        <div class="card-header">Demander une auto-exclusion</div>
+        <div class="card-body">
+            {{ form_start(form) }}
+                {{ form_row(form.endDate) }}
+                <div class="d-flex gap-2 mt-3">
+                    {{ form_row(form.submit) }}
+                    <a href="{{ path('app_responsible_gaming_limits') }}" class="btn btn-link">Retour</a>
+                </div>
+            {{ form_end(form) }}
+        </div>
+    </div>
+</div>
+{% endblock %}

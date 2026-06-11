@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Vérifiez votre email — Paris Sportifs{% endblock %}
+
+{% block body %}
+<div class="ps-auth-wrapper">
+    <div class="ps-auth-panel ps-auth-panel--brand">
+        <div class="ps-auth-brand-content">
+            {% include 'components/brand_logo.html.twig' with {size: 'lg'} %}
+            <p>Un email de réinitialisation est en route vers votre boîte de réception.</p>
+        </div>
+    </div>
+
+    <div class="ps-auth-panel">
+        <div class="ps-auth-form-box">
+            <div class="text-center mb-4" style="font-size: 3rem; color: var(--ps-accent);">
+                <i class="fas fa-envelope"></i>
+            </div>
+
+            <h1>Vérifiez votre email</h1>
+            <p class="subtitle">
+                Si un compte existe avec l'adresse fournie, vous recevrez un lien pour réinitialiser votre mot de passe.
+            </p>
+
+            <div class="ps-auth-form-card">
+                <ol class="text-muted mb-0" style="font-size: 0.9rem; padding-left: 1.2rem;">
+                    <li class="mb-2">Vérifiez votre boîte de réception</li>
+                    <li class="mb-2">Cliquez sur le lien dans l'email</li>
+                    <li>Créez votre nouveau mot de passe</li>
+                </ol>
+
+                <div class="alert alert-warning mt-3 mb-0" style="font-size: 0.85rem;">
+                    <strong>Conseil :</strong> Vérifiez aussi votre dossier spam.
+                </div>
+            </div>
+
+            <div class="d-flex flex-column gap-2 mt-3">
+                <a href="{{ path('app_forgot_password_request') }}" class="btn btn-primary">Demander un autre lien</a>
+                <a href="{{ path('app_login') }}" class="text-center text-decoration-none" style="color: var(--ps-accent);">← Retour à la connexion</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

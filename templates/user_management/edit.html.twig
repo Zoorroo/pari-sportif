@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier utilisateur - Paris Sportifs{% endblock %}
+
+{% block body %}
+<div class="container py-4">
+    <h1>Modifier l'utilisateur</h1>
+    <p class="text-muted">{{ user.firstname }} {{ user.lastname }} — {{ user.email }}</p>
+
+    <div class="card mt-3">
+        <div class="card-body">
+            {{ form_start(form) }}
+                <div class="row g-3">
+                    <div class="col-md-6">{{ form_row(form.firstname) }}</div>
+                    <div class="col-md-6">{{ form_row(form.lastname) }}</div>
+                    <div class="col-md-6">{{ form_row(form.email) }}</div>
+                    <div class="col-md-6">{{ form_row(form.dateOfBirth) }}</div>
+                    <div class="col-12">{{ form_row(form.roles) }}</div>
+                    {% if form.isSuspended is defined %}
+                        <div class="col-12">{{ form_row(form.isSuspended) }}</div>
+                    {% endif %}
+                    <div class="col-md-6">{{ form_row(form.plainPassword) }}</div>
+                </div>
+                <div class="d-flex gap-2 mt-4">
+                    <button type="submit" class="btn btn-primary">Enregistrer</button>
+                    <a href="{{ path('app_user_index') }}" class="btn btn-link">Annuler</a>
+                </div>
+            {{ form_end(form) }}
+        </div>
+    </div>
+</div>
+{% endblock %}

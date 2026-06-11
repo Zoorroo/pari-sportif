@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="csrf-token" content="{{ csrf_token('authenticate') }}">
+        <title>{% block title %}Paris Sportifs{% endblock %}</title>
+        <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo.svg') }}">
+        {% block stylesheets %}
+            <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+            <link rel="stylesheet" href="{{ asset('css/paris-sportifs.css') }}">
+        {% endblock %}
+        {% block javascripts %}
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        {% endblock %}
+    </head>
+    {% set authRoutes = ['app_login', 'app_register', 'app_forgot_password_request', 'app_reset_password', 'app_check_email'] %}
+    {% set isAuthPage = app.request.attributes.get('_route') in authRoutes %}
+    <body class="{% if isAuthPage %}ps-auth-page{% endif %}">
+        <div class="ps-layout">
+            {% if not isAuthPage %}
+            <nav class="sidebar ps-sidebar">
+                <a href="{{ path('app_home') }}" class="ps-sidebar__brand">
+                    {% include 'components/brand_logo.html.twig' %}
+                </a>
+
+                <ul class="ps-sidebar__nav">
+                    {% if app.user %}
+                        <li class="ps-sidebar__section">Joueur</li>
+                        <li>
+                            <a href="{{ path('app_home') }}" title="Accueil" class="{{ app.request.get('_route') == 'app_home' ? 'active' : '' }}">
+                                <i class="fas fa-home"></i>
+                                <span>Accueil</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ path('app_event_index') }}" title="Événements" class="{{ app.request.get('_route') starts with 'app_event' or app.request.get('_route') starts with 'app_bet_place' ? 'active' : '' }}">
+                                <i class="fas fa-futbol"></i>
+                                <span>Événements</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ path('app_bet_index') }}" title="Mes paris" class="{{ app.request.get('_route') starts with 'app_bet' ? 'active' : '' }}">
+                                <i class="fas fa-ticket"></i>
+                                <span>Mes paris</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ path('app_wallet_index') }}" title="Portefeuille" class="{{ app.request.get('_route') starts with 'app_wallet' ? 'active' : '' }}">
+                                <i class="fas fa-wallet"></i>
+                                <span>Portefeuille</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ path('app_responsible_gaming_limits') }}" title="Jeu responsable" class="{{ app.request.get('_route') starts with 'app_responsible_gaming' ? 'active' : '' }}">
+                                <i class="fas fa-shield-halved"></i>
+                                <span>Jeu responsable</span>
+                            </a>
+                        </li>
+
+                        {% if 'ROLE_MANAGER' in app.user.roles or 'ROLE_ADMIN' in app.user.roles %}
+                        <li class="ps-sidebar__section">Gestion</li>
+                        <li>
+                            <a href="{{ path('app_manager_dashboard') }}" title="Gestionnaire" class="{{ app.request.get('_route') starts with 'app_manager_dashboard' ? 'active' : '' }}">
+                                <i class="fas fa-chart-line"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ path('app_manager_event_index') }}" title="Gérer les événements" class="{{ app.request.get('_route') starts with 'app_manager_event' ? 'active' : '' }}">
+                                <i class="fas fa-calendar-days"></i>
+                                <span>Événements</span>
+                            </a>
+                        </li>
+                        {% endif %}
+
+                        {% if 'ROLE_ADMIN' in app.user.roles %}
+                        <li class="ps-sidebar__section">Admin</li>
+                        <li>
+                            <a href="{{ path('app_admin_dashboard') }}" title="Administration" class="{{ app.request.get('_route') starts with 'app_admin' ? 'active' : '' }}">
+                                <i class="fas fa-chart-bar"></i>
+                                <span>Statistiques</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ path('app_user_index') }}" title="Utilisateurs" class="{{ app.request.get('_route') starts with 'app_user' ? 'active' : '' }}">
+                                <i class="fas fa-users"></i>
+                                <span>Utilisateurs</span>
+                            </a>
+                        </li>
+                        {% endif %}
+                    {% else %}
+                        <li class="ps-sidebar__section">Bienvenue</li>
+                        <li>
+                            <a href="{{ path('app_home') }}" title="Accueil">
+                                <i class="fas fa-home"></i>
+                                <span>Accueil</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ path('app_event_index') }}" title="Événements">
+                                <i class="fas fa-futbol"></i>
+                                <span>Événements</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ path('app_login') }}" title="Connexion">
+                                <i class="fas fa-sign-in-alt"></i>
+                                <span>Connexion</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ path('app_register') }}" title="Inscription">
+                                <i class="fas fa-user-plus"></i>
+                                <span>Inscription</span>
+                            </a>
+                        </li>
+                    {% endif %}
+                </ul>
+
+                <div class="ps-sidebar__footer">
+                    <small class="text-muted" style="font-size: 0.65rem; color: var(--ps-text-dim) !important;">
+                        <i class="fas fa-exclamation-triangle"></i> Plateforme fictive — 18+
+                    </small>
+                </div>
+            </nav>
+            {% endif %}
+
+            <div class="ps-main{% if isAuthPage %} ps-main--full{% endif %}">
+                {% if not isAuthPage %}
+                <header class="ps-header">
+                    <h1 class="ps-header__title">{% block page_title %}{% endblock %}</h1>
+                    <div class="ps-header__user">
+                        {% if app.user %}
+                        <div class="ps-header__user-info">
+                            <div class="ps-header__user-name">{{ app.user.firstname }} {{ app.user.lastname }}</div>
+                            <div class="ps-header__user-role">{{ app.user.roles[0]|replace({'ROLE_': ''}) }}</div>
+                        </div>
+                        <button type="button" class="btn btn-outline-primary btn-sm" onclick="openProfileModal()">
+                            <i class="fas fa-user-edit"></i>
+                        </button>
+                        <a href="{{ path('app_logout') }}" class="btn btn-outline-danger btn-sm">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </a>
+                        {% else %}
+                        <a href="{{ path('app_login') }}" class="btn btn-primary btn-sm">Connexion</a>
+                        <a href="{{ path('app_register') }}" class="btn btn-outline-primary btn-sm">Inscription</a>
+                        {% endif %}
+                    </div>
+                </header>
+                {% endif %}
+
+                <main class="{% if isAuthPage %}ps-main--auth{% else %}ps-content{% endif %}">
+                    {% for label, messages in app.flashes %}
+                        {% for message in messages %}
+                            <div class="alert alert-{{ label == 'error' ? 'danger' : label }} alert-dismissible fade show{% if not isAuthPage %} mb-4{% else %} mb-3{% endif %}" role="alert">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+                            </div>
+                        {% endfor %}
+                    {% endfor %}
+
+                    {% block body %}{% endblock %}
+                </main>
+
+                {% if not isAuthPage %}
+                <footer class="ps-footer">
+                    Paris Sportifs — Plateforme de paris sportifs fictive à vocation pédagogique.
+                    <a href="{{ path('app_responsible_gaming_limits') }}">Jeu responsable</a> · Joueurs Info Service : 09 74 75 13 13
+                </footer>
+                {% endif %}
+            </div>
+        </div>
+
+        {% if app.user and not isAuthPage %}
+        <div class="modal fade" id="profileModal" tabindex="-1" aria-labelledby="profileModalLabel" aria-hidden="true" style="display: none;">
+            <div class="modal-backdrop" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 1040; display: none;" id="profileModalBackdrop"></div>
+            <div class="modal-dialog" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1050;">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="profileModalLabel">Modifier mon profil</h5>
+                        <button type="button" class="btn-close" onclick="closeProfileModal()" aria-label="Fermer"></button>
+                    </div>
+                    <form id="profileForm" method="post" action="{{ path('app_profile_update') }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('profile_update') }}">
+                        <div class="modal-body">
+                            <div class="mb-3">
+                                <label for="utilisateur_firstname" class="form-label">Prénom</label>
+                                <input type="text" class="form-control" id="utilisateur_firstname" name="utilisateur[firstname]" value="{{ app.user.firstname }}" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="utilisateur_lastname" class="form-label">Nom</label>
+                                <input type="text" class="form-control" id="utilisateur_lastname" name="utilisateur[lastname]" value="{{ app.user.lastname }}" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="utilisateur_email" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="utilisateur_email" name="utilisateur[email]" value="{{ app.user.email }}" required>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" onclick="closeProfileModal()">Annuler</button>
+                            <button type="submit" class="btn btn-primary">Enregistrer</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            function openProfileModal() {
+                const modal = document.getElementById('profileModal');
+                const backdrop = document.getElementById('profileModalBackdrop');
+                if (modal && backdrop) {
+                    modal.style.display = 'block';
+                    backdrop.style.display = 'block';
+                    modal.classList.add('show');
+                }
+            }
+
+            function closeProfileModal() {
+                const modal = document.getElementById('profileModal');
+                const backdrop = document.getElementById('profileModalBackdrop');
+                if (modal && backdrop) {
+                    modal.style.display = 'none';
+                    backdrop.style.display = 'none';
+                    modal.classList.remove('show');
+                }
+            }
+
+            document.addEventListener('DOMContentLoaded', function() {
+                const profileForm = document.getElementById('profileForm');
+                if (profileForm) {
+                    profileForm.addEventListener('submit', function(e) {
+                        e.preventDefault();
+                        const formData = new FormData(this);
+
+                        fetch(this.action, {
+                            method: 'POST',
+                            body: formData,
+                            headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                        })
+                        .then(async response => {
+                            if (response.ok) {
+                                closeProfileModal();
+                                const userInfo = document.querySelector('.ps-header__user-name');
+                                if (userInfo) {
+                                    userInfo.textContent = formData.get('utilisateur[firstname]') + ' ' + formData.get('utilisateur[lastname]');
+                                }
+                                const alert = document.createElement('div');
+                                alert.className = 'alert alert-success alert-dismissible fade show position-fixed';
+                                alert.style.cssText = 'top: 20px; right: 20px; z-index: 9999;';
+                                alert.innerHTML = 'Profil mis à jour avec succès <button type="button" class="btn-close" onclick="this.parentElement.remove()"></button>';
+                                document.body.appendChild(alert);
+                                setTimeout(() => alert.remove(), 3000);
+                            } else {
+                                const message = await response.text();
+                                alert(message || 'Erreur lors de la mise à jour du profil');
+                            }
+                        })
+                        .catch(() => alert('Erreur lors de la mise à jour du profil'));
+                    });
+                }
+            });
+        </script>
+        {% endif %}
+    </body>
+</html>

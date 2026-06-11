@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Pari #{{ bet.id }} - Paris Sportifs{% endblock %}
+
+{% block body %}
+<div class="container py-4">
+    <h1>Détail du pari</h1>
+
+    <div class="card">
+        <div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-sm-4">Événement</dt>
+                <dd class="col-sm-8">{{ bet.sportEvent.name }}</dd>
+                <dt class="col-sm-4">Issue</dt>
+                <dd class="col-sm-8">{{ bet.outcome.label }}</dd>
+                <dt class="col-sm-4">Mise</dt>
+                <dd class="col-sm-8">{{ bet.amount|number_format(2, ',', ' ') }} €</dd>
+                <dt class="col-sm-4">Cote figée</dt>
+                <dd class="col-sm-8">{{ bet.lockedOdds }}</dd>
+                <dt class="col-sm-4">Gain potentiel</dt>
+                <dd class="col-sm-8">{{ (bet.amount * bet.lockedOdds)|number_format(2, ',', ' ') }} €</dd>
+                <dt class="col-sm-4">Statut</dt>
+                <dd class="col-sm-8"><span class="badge bg-secondary">{{ bet.status.label }}</span></dd>
+                <dt class="col-sm-4">Date</dt>
+                <dd class="col-sm-8">{{ bet.createdAt|date('d/m/Y H:i') }}</dd>
+            </dl>
+        </div>
+    </div>
+
+    <a href="{{ path('app_bet_index') }}" class="btn btn-link mt-3">Retour à mes paris</a>
+</div>
+{% endblock %}

@@ -1,0 +1,80 @@
+{{ form_start(form, {attr: {enctype: 'multipart/form-data'}}) }}
+<div class="card">
+    <div class="card-body">
+        <div class="row g-3">
+            <div class="col-md-8">{{ form_row(form.name) }}</div>
+            <div class="col-md-4">{{ form_row(form.sport) }}</div>
+            <div class="col-12">{{ form_row(form.participants) }}</div>
+            <div class="col-md-6">{{ form_row(form.startDate) }}</div>
+            {% if form.imageFile is defined %}
+                <div class="col-12">
+                    {% if form.vars.data.imagePath %}
+                        <div class="mb-2">
+                            <img src="{{ asset('uploads/events/' ~ form.vars.data.imagePath) }}" alt="Illustration de l'événement" class="img-thumbnail" style="max-height: 150px;">
+                        </div>
+                    {% endif %}
+                    {{ form_row(form.imageFile) }}
+                    <p class="text-muted small mb-0">Formats acceptés : JPEG, PNG, GIF, WebP. Taille maximale : 2 Mo.</p>
+                </div>
+            {% endif %}
+        </div>
+
+        <hr>
+        <h5>Issues possibles</h5>
+        <p class="text-muted small">Cote initiale automatique : 1,50 pour chaque issue. Les cotes évoluent ensuite selon les paris des joueurs (entre 1,10 et 5,00).</p>
+
+        <div data-controller="collection">
+            <div data-collection-target="container">
+                {% for outcomeForm in form.outcomes %}
+                    <div class="row g-2 mb-2 align-items-end" data-collection-target="item">
+                        <div class="col">{{ form_row(outcomeForm.label) }}</div>
+                        {% if form.outcomes.vars.allow_delete %}
+                            <div class="col-auto">
+                                <button type="button" class="btn btn-outline-danger btn-sm" data-action="collection#remove">Supprimer</button>
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+            {% if form.outcomes.vars.allow_add %}
+                <button type="button" class="btn btn-outline-secondary btn-sm mt-2" data-action="collection#add">Ajouter une issue</button>
+            {% endif %}
+        </div>
+        {{ form_errors(form.outcomes) }}
+    </div>
+    <div class="card-footer">
+        <button type="submit" class="btn btn-primary">{{ submitLabel }}</button>
+        <a href="{{ path('app_manager_event_index') }}" class="btn btn-link">Annuler</a>
+    </div>
+</div>
+{{ form_end(form) }}
+
+<script>
+document.querySelectorAll('[data-controller="collection"]').forEach(wrapper => {
+    const container = wrapper.querySelector('[data-collection-target="container"]');
+    let index = container.querySelectorAll('[data-collection-target="item"]').length;
+
+    wrapper.querySelector('[data-action="collection#add"]')?.addEventListener('click', () => {
+        const item = document.createElement('div');
+        item.className = 'row g-2 mb-2 align-items-end';
+        item.dataset.collectionTarget = 'item';
+        item.innerHTML = `
+            <div class="col">
+                <label class="form-label">Libellé de l'issue</label>
+                <input type="text" name="sport_event[outcomes][${index}][label]" class="form-control" placeholder="Ex : Victoire équipe A" required>
+            </div>
+            <div class="col-auto">
+                <button type="button" class="btn btn-outline-danger btn-sm" data-action="collection#remove">Supprimer</button>
+            </div>`;
+        container.appendChild(item);
+        index++;
+        bindRemove(item);
+    });
+
+    function bindRemove(item) {
+        item.querySelector('[data-action="collection#remove"]')?.addEventListener('click', () => item.remove());
+    }
+
+    container.querySelectorAll('[data-collection-target="item"]').forEach(bindRemove);
+});
+</script>

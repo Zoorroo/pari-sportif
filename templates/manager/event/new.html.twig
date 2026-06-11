@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvel événement - Paris Sportifs{% endblock %}
+
+{% block body %}
+<div class="container py-4">
+    <h1>Créer un événement (brouillon)</h1>
+    <p class="text-muted">L'événement sera invisible aux utilisateurs tant qu'il n'est pas publié. Chaque issue démarre avec une cote de 1,50, qui évoluera selon les paris.</p>
+
+    {% include 'manager/event/_form.html.twig' with {form: form, submitLabel: 'Enregistrer en brouillon'} %}
+</div>
+{% endblock %}

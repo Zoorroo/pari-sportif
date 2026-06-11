@@ -1,0 +1,104 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Jeu responsable - Paris Sportifs{% endblock %}
+
+{% block body %}
+<div class="container py-4">
+    <h1>Jeu responsable</h1>
+
+    {% include 'components/responsible_gaming_banner.html.twig' %}
+
+    {% if usage is not empty %}
+        <div class="row g-3 mb-4">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h6 class="card-title">Dépôts aujourd'hui</h6>
+                        <p class="mb-0">
+                            {{ usage.dailyDeposited|number_format(2, ',', ' ') }} €
+                            {% if usage.dailyDepositLimit %}
+                                / {{ usage.dailyDepositLimit|number_format(2, ',', ' ') }} €
+                            {% else %}
+                                <span class="text-muted">(aucun plafond)</span>
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h6 class="card-title">Dépôts cette semaine</h6>
+                        <p class="mb-0">
+                            {{ usage.weeklyDeposited|number_format(2, ',', ' ') }} €
+                            {% if usage.weeklyDepositLimit %}
+                                / {{ usage.weeklyDepositLimit|number_format(2, ',', ' ') }} €
+                            {% else %}
+                                <span class="text-muted">(aucun plafond)</span>
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+
+    {% if pendingRequests is not empty %}
+        <div class="card mb-4 border-warning">
+            <div class="card-header bg-warning-subtle">Demandes de hausse en attente</div>
+            <div class="table-responsive">
+                <table class="table mb-0">
+                    <thead>
+                        <tr>
+                            <th>Plafond</th>
+                            <th>Ancienne valeur</th>
+                            <th>Nouvelle valeur</th>
+                            <th>Application prévue</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for request in pendingRequests %}
+                            <tr>
+                                <td>{{ request.limitType.label }}</td>
+                                <td>{{ request.oldValue ?? 'illimité' }}{% if request.oldValue %} €{% endif %}</td>
+                                <td>{{ request.newValue ?? 'illimité' }}{% if request.newValue %} €{% endif %}</td>
+                                <td>{{ request.effectiveAt|date('d/m/Y H:i') }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    {% endif %}
+
+    <div class="card mb-4">
+        <div class="card-header">Mes plafonds personnels</div>
+        <div class="card-body">
+            <p class="text-muted">
+                Définissez vos limites de dépôt et de mise. Laissez un champ vide pour ne pas appliquer de plafond.
+                Les baisses sont appliquées immédiatement ; les hausses entrent en vigueur après un délai de 48 h.
+            </p>
+            {{ form_start(limitsForm) }}
+                <div class="row g-3">
+                    <div class="col-md-6">{{ form_row(limitsForm.dailyDepositLimit) }}</div>
+                    <div class="col-md-6">{{ form_row(limitsForm.weeklyDepositLimit) }}</div>
+                    <div class="col-md-6">{{ form_row(limitsForm.dailyBetLimit) }}</div>
+                    <div class="col-md-6">{{ form_row(limitsForm.weeklyBetLimit) }}</div>
+                </div>
+                <button type="submit" class="btn btn-primary mt-3">Enregistrer mes plafonds</button>
+            {{ form_end(limitsForm) }}
+        </div>
+    </div>
+
+    <div class="card border-danger">
+        <div class="card-header text-danger">Auto-exclusion</div>
+        <div class="card-body">
+            <p class="text-muted mb-3">
+                Si vous souhaitez faire une pause, vous pouvez vous auto-exclure temporairement.
+                Vous serez déconnecté et ne pourrez plus accéder à votre compte jusqu'à la date choisie.
+            </p>
+            <a href="{{ path('app_responsible_gaming_self_exclusion') }}" class="btn btn-outline-danger">Demander une auto-exclusion</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+###> symfony/framework-bundle ###
+/.env.local
+/.env.local.php
+/.env.*.local
+/config/secrets/prod/prod.decrypt.private.php
+/public/bundles/
+/var/
+/vendor/
+###< symfony/framework-bundle ###
+###> lexik/jwt-authentication-bundle ###
+/config/jwt/*.pem
+###< lexik/jwt-authentication-bundle ###
+
+###> dependencies & build ###
+/node_modules/
+/public/build/
+
+###> environment & secrets ###
+.env
+
+###> IDE & OS ###
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+###> uploads & données sensibles ###
+/public/uploads/documents/*
+!/public/uploads/documents/.gitkeep
+/public/uploads/events/*
+!/public/uploads/events/.gitkeep
+
+###> fichiers personnels / mémoire (ne pas versionner) ###
+*.pdf
+*.docx
+~$*
+cookies.txt
+
+###> scripts et commandes de debug (sessions de développement) ###
+/debug_*.sh
+/fix_*.php
+/test_*.sh
+/test_*.php
+!/tests/
