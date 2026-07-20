@@ -1,0 +1,77 @@
+stages:
+  - build
+  - measure
+  - document
+  - test
+  - secure
+  - deploy
+
+build:
+  stage: build
+  image: composer:2
+  script:
+    - composer validate --no-check-publish
+    - composer install --no-interaction --prefer-dist
+  artifacts:
+    paths:
+      - vendor/
+    expire_in: 1 hour
+
+measure:
+  stage: measure
+  image: composer:2
+  script:
+    - vendor/bin/phpstan analyse --memory-limit=512M
+  needs:
+    - job: build
+      artifacts: true
+
+document:
+  stage: document
+  image:
+    name: phpdoc/phpdoc:3
+    entrypoint: [""]
+  script:
+    - phpdoc run -d src -t docs/api --title="Paribet"
+  artifacts:
+    paths:
+      - docs/api/
+    expire_in: 1 week
+  needs: []
+
+test:
+  stage: test
+  image: composer:2
+  script:
+    - vendor/bin/phpunit
+  needs:
+    - job: build
+      artifacts: true
+
+secure:
+  stage: secure
+  image: composer:2
+  script:
+    - composer audit
+  needs:
+    - job: build
+      artifacts: true
+
+deploy:
+  stage: deploy
+  image: docker:24
+  services:
+    - docker:24-dind
+  variables:
+    DOCKER_TLS_CERTDIR: "/certs"
+  script:
+    - docker build -t $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA .
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    - docker push $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+  needs:
+    - job: build
+      artifacts: true
+    - job: test
+    - job: secure

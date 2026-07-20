@@ -89,8 +89,11 @@
     },
     "require-dev": {
         "doctrine/doctrine-fixtures-bundle": "^4.1",
+        "phpstan/phpstan": "^2.2",
+        "phpunit/phpunit": "^13.2",
         "symfony/debug-bundle": "6.4.*",
         "symfony/maker-bundle": "^1.64",
+        "symfony/phpunit-bridge": "^8.1",
         "symfony/stopwatch": "6.4.*",
         "symfony/web-profiler-bundle": "6.4.*"
     }

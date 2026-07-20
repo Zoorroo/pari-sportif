@@ -45,3 +45,19 @@ cookies.txt
 /test_*.sh
 /test_*.php
 !/tests/
+
+###> phpstan/phpstan ###
+phpstan.neon
+###< phpstan/phpstan ###
+
+###> cicd / outils locaux ###
+/phpDocumentor.phar
+/.phpdoc/
+/docs/api/
+NOTES_PRESENTATEUR.md
+/scripts/
+
+###> phpunit/phpunit ###
+/phpunit.xml
+/.phpunit.cache/
+###< phpunit/phpunit ###
