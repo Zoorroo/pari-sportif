@@ -11,7 +11,7 @@ build:
   image: composer:2
   script:
     - composer validate --no-check-publish
-    - composer install --no-interaction --prefer-dist
+    - composer install --no-interaction --prefer-dist --no-scripts
   artifacts:
     paths:
       - vendor/
