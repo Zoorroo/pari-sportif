@@ -43,6 +43,7 @@ test:
   stage: test
   image: composer:2
   script:
+    - docker-php-ext-install bcmath
     - cp .env.example .env
     - vendor/bin/phpunit
   needs:
