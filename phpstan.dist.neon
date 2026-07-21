@@ -10,3 +10,4 @@ parameters:
         - src/
         - tests/
     treatPhpDocTypesAsCertain: false
+    reportUnmatchedIgnoredErrors: false
