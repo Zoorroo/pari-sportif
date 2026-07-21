@@ -1,4 +1,4 @@
-# Base avec PHP + Composer (évite apt-get, souvent fragile en local)
+# Image Paribet — compatible GitLab Registry + Render
 FROM composer:2
 
 WORKDIR /app
@@ -7,10 +7,11 @@ COPY composer.json composer.lock ./
 RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader --no-scripts
 
 COPY . .
-RUN composer dump-autoload --optimize
+RUN composer dump-autoload --optimize \
+    && mkdir -p var \
+    && chmod +x docker-entrypoint.sh \
+    && if [ ! -f .env ] && [ -f .env.example ]; then cp .env.example .env; fi
 
+# Render injecte $PORT ; en local on garde 8000
 EXPOSE 8000
-
-# Important : l'image composer a un entrypoint "composer".
-# Sans ça → "exec format error" au docker run avec php -S
-ENTRYPOINT ["php", "-S", "0.0.0.0:8000", "-t", "public"]
+ENTRYPOINT ["./docker-entrypoint.sh"]
