@@ -73,6 +73,14 @@ deploy:
     - docker build -t "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA" .
     - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
     - docker push "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA"
+    # Déclenche un redeploy Render (variable CI : RENDER_DEPLOY_HOOK)
+    - |
+      if [ -n "$RENDER_DEPLOY_HOOK" ]; then
+        echo "Triggering Render deploy..."
+        wget -q -O - "$RENDER_DEPLOY_HOOK" || curl -fsS "$RENDER_DEPLOY_HOOK"
+      else
+        echo "RENDER_DEPLOY_HOOK non défini — image poussée au registry uniquement"
+      fi
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
   needs:

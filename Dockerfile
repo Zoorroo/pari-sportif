@@ -3,7 +3,7 @@ FROM composer:2
 
 # Extensions absentes de composer:2 par défaut → 500 Symfony/Doctrine sinon
 # (install-php-extensions n'est pas dans l'image officielle : on l'ajoute)
-ADD --chmod=0755 https://github.com/mlocati/php-extension-installer/releases/latest/download/install-php-extensions /usr/local/bin/
+COPY --from=mlocati/php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/
 RUN install-php-extensions pdo_sqlite bcmath intl
 
 WORKDIR /app

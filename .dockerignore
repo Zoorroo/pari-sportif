@@ -8,5 +8,6 @@ phpDocumentor.phar
 .phpdoc
 .phpunit.cache
 *.md
+.env
 .env.local
 .DS_Store
