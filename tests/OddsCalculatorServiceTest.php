@@ -17,7 +17,7 @@ class OddsCalculatorServiceTest extends TestCase
         $outcome = (new Outcome())->setLabel('A gagne');
         $event->addOutcome($outcome);
 
-        $betRepository = $this->createMock(BetRepository::class);
+        $betRepository = $this->createStub(BetRepository::class);
         $betRepository->method('sumAmountByEvent')->willReturn('100.00');
         $betRepository->method('sumAmountByOutcome')->willReturn('50.00');
 
@@ -36,11 +36,11 @@ class OddsCalculatorServiceTest extends TestCase
         $outcome = (new Outcome())->setLabel('B gagne');
         $event->addOutcome($outcome);
 
-        $betRepository = $this->createMock(BetRepository::class);
+        $betRepository = $this->createStub(BetRepository::class);
         $betRepository->method('sumAmountByEvent')->willReturn('100.00');
         $betRepository->method('sumAmountByOutcome')->willReturn('0.00');
 
-        $entityManager = $this->createMock(EntityManagerInterface::class);
+        $entityManager = $this->createStub(EntityManagerInterface::class);
 
         $service = new OddsCalculatorService($betRepository, $entityManager);
         $service->recalculate($event);
